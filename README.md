@@ -56,12 +56,10 @@ Safe-Walk is a **navigation aid and safety guide, not a guarantee of personal sa
 
 ## 7. Sponsor Tools
 
-> Placeholders for HackOdisha 6.0 sponsor integrations (to be updated):
-
-- **ArgosX:** _[Placeholder — add ArgosX integration details]_
-- **Graphify:** _[Placeholder — add Graphify integration details]_
-- **Livefolio:** _[Placeholder — add Livefolio integration details]_
-- **Fueler:** _[Placeholder — add Fueler integration details]_
+- **ArgosX:** Security scan of the live site. Score: 97/100, as shown in the ArgosX report.
+- **Graphify:** Knowledge graph and wiki of the repo. The generated files are committed in [GRAPH_REPORT.md](https://github.com/penumarthivedha/Safe-Walk/blob/main/GRAPH_REPORT.md).
+- **Livefolio:** SafeWalk published as a portfolio project: https://penumarthivedha.livefolio.me.
+- **Fueler:** SafeWalk published as a proof-of-work entry: https://fueler.io/vedha_/safe-walk-night-route-safety-navigator.
 
 ## 8. Team & Setup
 
