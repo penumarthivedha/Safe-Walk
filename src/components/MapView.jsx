@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import L from 'leaflet'
 import {
   MapContainer,
@@ -13,8 +13,7 @@ import { AlertTriangle, Crosshair, ShieldCheck, X } from 'lucide-react'
 
 const DEFAULT_CENTER = [22.2506, 84.9016]
 const DEFAULT_ZOOM = 15
-const CARTO_DARK_MATTER_URL =
-  'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+const OSM_TILE_URL = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
 
 function createEndpointIcon(variant) {
   const isStart = variant === 'start'
@@ -133,21 +132,43 @@ function MapClickHandler({ isReportMode, onMapClickReport }) {
   return null
 }
 
-function RouteBoundsFitter({ startPoint, destinationPoint }) {
+function formatIncidentTimestamp(timestamp, fallbackLabel) {
+  if (!timestamp) return fallbackLabel || 'Just now'
+  const date = new Date(timestamp)
+  if (Number.isNaN(date.getTime())) return fallbackLabel || 'Just now'
+  return date.toLocaleString(undefined, {
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+}
+
+function RouteBoundsFitter({ startPoint, destinationPoint, fastestRoute, safestRoute }) {
   const map = useMap()
+  const lastFittedKeyRef = useRef('')
 
   useEffect(() => {
     if (!startPoint || !destinationPoint) return
-    const bounds = L.latLngBounds(
+    const startKey = startPoint.id || startPoint.nodeId
+    const endKey = destinationPoint.id || destinationPoint.nodeId
+    const routeKey = `${startKey}->${endKey}`
+    if (lastFittedKeyRef.current === routeKey) return
+    lastFittedKeyRef.current = routeKey
+
+    const allPoints = [
       [startPoint.lat, startPoint.lng],
       [destinationPoint.lat, destinationPoint.lng],
-    )
+      ...(fastestRoute || []),
+      ...(safestRoute || []),
+    ]
+    const bounds = L.latLngBounds(allPoints)
     map.fitBounds(bounds, {
       padding: [70, 70],
       maxZoom: 16,
       animate: true,
     })
-  }, [map, startPoint, destinationPoint])
+  }, [map, startPoint, destinationPoint, fastestRoute, safestRoute])
 
   return null
 }
@@ -183,8 +204,8 @@ export default function MapView({
         zoomControl={true}
       >
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-          url={CARTO_DARK_MATTER_URL}
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url={OSM_TILE_URL}
         />
 
         <MapClickHandler
@@ -194,6 +215,8 @@ export default function MapView({
         <RouteBoundsFitter
           startPoint={startPoint}
           destinationPoint={destinationPoint}
+          fastestRoute={fastestRoute}
+          safestRoute={safestRoute}
         />
 
         {/* Fastest Route: Dashed Red Polyline */}
@@ -286,11 +309,13 @@ export default function MapView({
                 <p className="text-sm font-semibold text-slate-100">
                   {spot.type}
                 </p>
-                {spot.note && (
-                  <p className="text-slate-300">{spot.note}</p>
+                {(spot.description || spot.note) && (
+                  <p className="text-slate-300">
+                    {spot.description || spot.note}
+                  </p>
                 )}
                 <p className="text-slate-400">
-                  Reported {spot.reportedAt || 'Just now'}
+                  Reported {formatIncidentTimestamp(spot.timestamp, spot.reportedAt)}
                 </p>
               </div>
             </Popup>

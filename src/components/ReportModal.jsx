@@ -61,7 +61,7 @@ function ReportModalContent({ coords, onClose, onSubmit }) {
     event.preventDefault()
     onSubmit({
       type: selectedType,
-      note: note.trim(),
+      description: note.trim(),
       lat: coords.lat,
       lng: coords.lng,
     })

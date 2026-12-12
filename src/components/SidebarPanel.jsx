@@ -3,6 +3,7 @@ import {
   ArrowUpDown,
   Clock,
   Footprints,
+  Info,
   MapPin,
   Moon,
   ShieldAlert,
@@ -11,6 +12,43 @@ import {
   Sparkles,
   X,
 } from 'lucide-react'
+
+function formatWalkMins(minutes) {
+  if (!Number.isFinite(minutes) || minutes <= 0) return '0'
+  if (minutes < 1) return '<1'
+  return String(Math.round(minutes))
+}
+
+function buildSafestSummary(fastestRoute, safestRoute, comparison) {
+  const extraMinsRaw =
+    (safestRoute.estimatedMinutes ?? 0) - (fastestRoute.estimatedMinutes ?? 0)
+  const extraMinsRounded = Math.round(extraMinsRaw)
+  const extraDist = Math.max(0, Math.round(comparison?.distanceDifference ?? 0))
+  const safetyGain = Math.max(
+    0,
+    Math.round(
+      comparison?.safetyDifference ??
+        (safestRoute.safetyPercentage ?? 0) - (fastestRoute.safetyPercentage ?? 0),
+    ),
+  )
+
+  const timePart =
+    extraMinsRaw <= 0.1
+      ? 'Same walk time'
+      : extraMinsRounded === 0
+        ? '+<1 min walk'
+        : `+${extraMinsRounded} ${extraMinsRounded === 1 ? 'min' : 'mins'} walk`
+
+  const litCount = safestRoute.litSegmentsCount ?? 0
+  const amenityCount = safestRoute.safeAmenitiesCount ?? 0
+  const distPart = extraDist > 0 ? ` (+${extraDist} m)` : ''
+
+  return `${timePart}${distPart}, +${safetyGain}% safety score — passes ${litCount} lit ${
+    litCount === 1 ? 'road' : 'roads'
+  } & ${amenityCount} open ${
+    amenityCount === 1 ? 'shop/pharmacy' : 'shops/pharmacies'
+  }.`
+}
 
 export default function SidebarPanel({
   locations = [],
@@ -23,13 +61,26 @@ export default function SidebarPanel({
   beta,
   onAlphaChange,
   onBetaChange,
-  routeStats,
+  fastestRoute = null,
+  safestRoute = null,
+  comparison = null,
+  status = '',
   isReportMode = false,
   onToggleReportMode,
   unsafeCount = 0,
   safeHavenCount = 0,
 }) {
-  const { fastest, safest } = routeStats
+  const hasRoutes = Boolean(fastestRoute && safestRoute)
+  const isSamePath =
+    hasRoutes &&
+    Array.isArray(fastestRoute.nodeIds) &&
+    Array.isArray(safestRoute.nodeIds) &&
+    fastestRoute.nodeIds.join('->') === safestRoute.nodeIds.join('->')
+  const isDetourFallback =
+    hasRoutes &&
+    (status === 'Shortest route used as fallback' ||
+      status === 'No safer alternative within detour limit' ||
+      isSamePath)
 
   return (
     <aside className="flex h-full w-full shrink-0 flex-col border-b border-slate-800 bg-slate-900 text-slate-100 md:w-[390px] md:border-b-0 md:border-r lg:w-[416px]">
@@ -239,65 +290,92 @@ export default function SidebarPanel({
           </div>
 
           <div className="overflow-hidden rounded-xl border border-slate-800 bg-slate-950/75 shadow-lg">
-            {/* Red Route: Fastest */}
-            <div className="border-b border-slate-800/90 p-3.5">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="inline-block h-0 w-4 border-t-2 border-dashed border-red-500" />
-                  <span className="text-xs font-semibold uppercase tracking-wide text-red-400">
-                    Red Route • Fastest
-                  </span>
-                </div>
-                <span className="rounded-full bg-red-500/10 px-2 py-0.5 text-[11px] font-medium text-red-300 ring-1 ring-red-500/30">
-                  {fastest.safetyScore}% Safe
-                </span>
+            {!hasRoutes ? (
+              <div className="p-4 text-xs text-slate-300">
+                <p className="font-semibold text-amber-300">
+                  {status || 'No route available'}
+                </p>
+                <p className="mt-1 text-slate-400">
+                  Choose two different campus landmarks to compute the fastest and safest walking paths.
+                </p>
               </div>
-
-              <div className="mt-2.5 flex items-center gap-4 text-sm">
-                <div className="flex items-center gap-1.5 font-semibold text-slate-100">
-                  <Clock className="h-4 w-4 text-red-400" />
-                  <span>{fastest.durationMins} mins</span>
-                </div>
-                <div className="flex items-center gap-1.5 text-slate-300">
-                  <Footprints className="h-4 w-4 text-slate-400" />
-                  <span>{fastest.distanceMeters} m</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Green Route: Safest */}
-            <div className="bg-emerald-950/20 p-3.5">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="inline-block h-1 w-4 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]" />
-                  <span className="text-xs font-semibold uppercase tracking-wide text-emerald-400">
-                    Green Route • Safest
-                  </span>
-                </div>
-                <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300 ring-1 ring-emerald-500/40">
-                  {safest.safetyScore}% Safe
-                </span>
-              </div>
-
-              <div className="mt-2.5 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-4 text-sm">
-                  <div className="flex items-center gap-1.5 font-semibold text-white">
-                    <Clock className="h-4 w-4 text-emerald-400" />
-                    <span>{safest.durationMins} mins</span>
+            ) : (
+              <>
+                {/* Red Route: Fastest */}
+                <div className="border-b border-slate-800/90 p-3.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="inline-block h-0 w-4 border-t-2 border-dashed border-red-500" />
+                      <span className="text-xs font-semibold uppercase tracking-wide text-red-400">
+                        Red Route • Fastest
+                      </span>
+                    </div>
+                    <span className="rounded-full bg-red-500/10 px-2 py-0.5 text-[11px] font-medium text-red-300 ring-1 ring-red-500/30">
+                      {Math.round(fastestRoute.safetyPercentage ?? 0)}% Safe
+                    </span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-slate-300">
-                    <Footprints className="h-4 w-4 text-slate-400" />
-                    <span>{safest.distanceMeters} m</span>
+
+                  <div className="mt-2.5 flex items-center gap-4 text-sm">
+                    <div className="flex items-center gap-1.5 font-semibold text-slate-100">
+                      <Clock className="h-4 w-4 text-red-400" />
+                      <span>{formatWalkMins(fastestRoute.estimatedMinutes)} mins</span>
+                    </div>
+                    <div className="flex items-center gap-1.5 text-slate-300">
+                      <Footprints className="h-4 w-4 text-slate-400" />
+                      <span>{Math.round(fastestRoute.totalDistanceMeters ?? 0)} m</span>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Plain-English Summary */}
-              <div className="mt-3 flex items-start gap-2 rounded-lg border border-emerald-500/25 bg-emerald-500/10 p-2.5 text-xs leading-relaxed text-emerald-100">
-                <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
-                <p>{safest.summary}</p>
-              </div>
-            </div>
+                {/* Green Route: Safest */}
+                <div className="bg-emerald-950/20 p-3.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="inline-block h-1 w-4 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]" />
+                      <span className="text-xs font-semibold uppercase tracking-wide text-emerald-400">
+                        Green Route • Safest
+                      </span>
+                    </div>
+                    <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300 ring-1 ring-emerald-500/40">
+                      {Math.round(safestRoute.safetyPercentage ?? 0)}% Safe
+                    </span>
+                  </div>
+
+                  <div className="mt-2.5 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-4 text-sm">
+                      <div className="flex items-center gap-1.5 font-semibold text-white">
+                        <Clock className="h-4 w-4 text-emerald-400" />
+                        <span>{formatWalkMins(safestRoute.estimatedMinutes)} mins</span>
+                      </div>
+                      <div className="flex items-center gap-1.5 text-slate-300">
+                        <Footprints className="h-4 w-4 text-slate-400" />
+                        <span>{Math.round(safestRoute.totalDistanceMeters ?? 0)} m</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 30% Detour Fallback Notice or Plain-English Summary */}
+                  {isDetourFallback ? (
+                    <div className="mt-3 flex items-start gap-2 rounded-lg border border-sky-500/30 bg-sky-500/10 p-2.5 text-xs leading-relaxed text-sky-100">
+                      <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-400" />
+                      <div>
+                        <p className="font-semibold text-sky-300">
+                          {status || 'No safer alternative within detour limit'}
+                        </p>
+                        <p className="mt-0.5 text-sky-100/90">
+                          Both routes follow the same path because no safer detour exists within the 30% maximum distance limit for the current α and β weights.
+                        </p>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="mt-3 flex items-start gap-2 rounded-lg border border-emerald-500/25 bg-emerald-500/10 p-2.5 text-xs leading-relaxed text-emerald-100">
+                      <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                      <p>{buildSafestSummary(fastestRoute, safestRoute, comparison)}</p>
+                    </div>
+                  )}
+                </div>
+              </>
+            )}
           </div>
         </section>
       </div>
