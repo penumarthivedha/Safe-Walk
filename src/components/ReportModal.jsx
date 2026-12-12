@@ -99,7 +99,7 @@ function ReportModalContent({ coords, onClose, onSubmit }) {
               >
                 Report Unsafe Spot
               </h2>
-              <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-400">
+              <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-300">
                 <MapPin className="h-3 w-3 text-amber-400" />
                 <span>
                   {coords.lat.toFixed(5)}, {coords.lng.toFixed(5)}
@@ -111,7 +111,8 @@ function ReportModalContent({ coords, onClose, onSubmit }) {
             type="button"
             onClick={onClose}
             aria-label="Close report modal"
-            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-slate-100"
+            title="Close report modal"
+            className="rounded-lg p-1.5 text-slate-300 transition hover:bg-slate-800 hover:text-slate-100"
           >
             <X className="h-4 w-4" />
           </button>
@@ -120,7 +121,7 @@ function ReportModalContent({ coords, onClose, onSubmit }) {
         {/* Form */}
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <fieldset className="space-y-2">
-            <legend className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <legend className="text-xs font-semibold uppercase tracking-wider text-slate-300">
               Select Incident Type
             </legend>
             <div className="space-y-2 pt-1">
@@ -148,7 +149,7 @@ function ReportModalContent({ coords, onClose, onSubmit }) {
                       className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
                         isSelected
                           ? 'bg-amber-500/20 text-amber-300'
-                          : 'bg-slate-800 text-slate-400'
+                          : 'bg-slate-800 text-slate-300'
                       }`}
                     >
                       <Icon className="h-4 w-4" />
@@ -157,7 +158,7 @@ function ReportModalContent({ coords, onClose, onSubmit }) {
                       <p className="text-sm font-semibold text-slate-100">
                         {item.label}
                       </p>
-                      <p className="text-xs text-slate-400">
+                      <p className="text-xs text-slate-300">
                         {item.description}
                       </p>
                     </div>
@@ -188,7 +189,7 @@ function ReportModalContent({ coords, onClose, onSubmit }) {
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="e.g., Dark bend near hostel rear gate"
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 outline-none transition focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder-slate-400 outline-none transition focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
             />
           </div>
 
@@ -196,12 +197,16 @@ function ReportModalContent({ coords, onClose, onSubmit }) {
             <button
               type="button"
               onClick={onClose}
+              aria-label="Cancel hazard report"
+              title="Cancel hazard report"
               className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-medium text-slate-200 transition hover:bg-slate-700"
             >
               Cancel
             </button>
             <button
               type="submit"
+              aria-label="Submit hazard report"
+              title="Submit hazard report"
               className="rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-400"
             >
               Submit Report

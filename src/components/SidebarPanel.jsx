@@ -110,7 +110,7 @@ export default function SidebarPanel({
                   Night Mode
                 </span>
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-300">
                 NIT Rourkela • Night Route Safety Navigator
               </p>
             </div>
@@ -135,13 +135,14 @@ export default function SidebarPanel({
         {/* Start & Destination Selectors */}
         <section className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
               Route Endpoints
             </h2>
             <button
               type="button"
               onClick={onSwapLocations}
               title="Swap start and destination"
+              aria-label="Swap start and destination"
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/90 px-2.5 py-1 text-xs font-medium text-slate-200 transition hover:border-slate-600 hover:bg-slate-700 active:scale-95"
             >
               <ArrowUpDown className="h-3.5 w-3.5 text-sky-400" />
@@ -217,8 +218,8 @@ export default function SidebarPanel({
         {/* Dynamic Penalty Weight Sliders */}
         <section className="space-y-3">
           <div className="flex items-center gap-2">
-            <SlidersHorizontal className="h-3.5 w-3.5 text-slate-400" />
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <SlidersHorizontal className="h-3.5 w-3.5 text-slate-300" />
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
               Safety Priority Weights
             </h2>
           </div>
@@ -248,7 +249,7 @@ export default function SidebarPanel({
                 onChange={(e) => onAlphaChange( parseFloat(e.target.value) )}
                 className="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-slate-800 accent-indigo-400"
               />
-              <div className="flex justify-between text-[10px] text-slate-500">
+              <div className="flex justify-between text-[10px] text-slate-300">
                 <span>0.0 (Speed First)</span>
                 <span>5.0 (Lit Roads Only)</span>
               </div>
@@ -278,7 +279,7 @@ export default function SidebarPanel({
                 onChange={(e) => onBetaChange( parseFloat(e.target.value) )}
                 className="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-slate-800 accent-amber-400"
               />
-              <div className="flex justify-between text-[10px] text-slate-500">
+              <div className="flex justify-between text-[10px] text-slate-300">
                 <span>0.0 (Ignore Reports)</span>
                 <span>5.0 (Max Avoidance)</span>
               </div>
@@ -289,7 +290,7 @@ export default function SidebarPanel({
         {/* Route Trade-Off Comparison Card */}
         <section className="space-y-2.5">
           <div className="flex items-center justify-between">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
               Route Trade-Off Comparison
             </h2>
             <span className="text-[11px] font-medium text-emerald-400">
@@ -303,7 +304,7 @@ export default function SidebarPanel({
                 <p className="font-semibold text-amber-300">
                   {status || 'No route available'}
                 </p>
-                <p className="mt-1 text-slate-400">
+                <p className="mt-1 text-slate-300">
                   Choose two different campus landmarks to compute the fastest and safest walking paths.
                 </p>
               </div>
@@ -328,8 +329,8 @@ export default function SidebarPanel({
                       <Clock className="h-4 w-4 text-red-400" />
                       <span>{formatWalkMins(fastestRoute.estimatedMinutes)} mins</span>
                     </div>
-                    <div className="flex items-center gap-1.5 text-slate-300">
-                      <Footprints className="h-4 w-4 text-slate-400" />
+                    <div className="flex items-center gap-1.5 text-slate-200">
+                      <Footprints className="h-4 w-4 text-slate-300" />
                       <span>{Math.round(fastestRoute.totalDistanceMeters ?? 0)} m</span>
                     </div>
                   </div>
@@ -355,8 +356,8 @@ export default function SidebarPanel({
                         <Clock className="h-4 w-4 text-emerald-400" />
                         <span>{formatWalkMins(safestRoute.estimatedMinutes)} mins</span>
                       </div>
-                      <div className="flex items-center gap-1.5 text-slate-300">
-                        <Footprints className="h-4 w-4 text-slate-400" />
+                      <div className="flex items-center gap-1.5 text-slate-200">
+                        <Footprints className="h-4 w-4 text-slate-300" />
                         <span>{Math.round(safestRoute.totalDistanceMeters ?? 0)} m</span>
                       </div>
                     </div>
@@ -400,7 +401,7 @@ export default function SidebarPanel({
             )}
           </div>
 
-          <p className="text-center text-[11px] text-slate-400">
+          <p className="text-center text-[11px] text-slate-300">
             A guide, not a guarantee.
           </p>
         </section>
@@ -412,6 +413,8 @@ export default function SidebarPanel({
           type="button"
           onClick={onToggleReportMode}
           aria-pressed={isReportMode}
+          aria-label={isReportMode ? 'Cancel map pinning mode' : 'Report unsafe spot on map'}
+          title={isReportMode ? 'Cancel map pinning mode' : 'Report unsafe spot on map'}
           className={`flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition active:scale-[0.99] ${
             isReportMode
               ? 'border border-amber-400/70 bg-amber-500/20 text-amber-200 shadow-[0_0_20px_rgba(245,158,11,0.25)] hover:bg-amber-500/25'
@@ -435,9 +438,11 @@ export default function SidebarPanel({
           <button
             type="button"
             onClick={onResetDemoReports}
-            className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/60 px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-slate-600 hover:bg-slate-800 hover:text-white active:scale-[0.99]"
+            aria-label="Reset demo reports"
+            title="Reset demo reports"
+            className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/60 px-3 py-2 text-xs font-medium text-slate-200 transition hover:border-slate-600 hover:bg-slate-800 hover:text-white active:scale-[0.99]"
           >
-            <RotateCcw className="h-3.5 w-3.5 text-slate-400" />
+            <RotateCcw className="h-3.5 w-3.5 text-slate-300" />
             <span>Reset Demo Reports</span>
           </button>
         )}

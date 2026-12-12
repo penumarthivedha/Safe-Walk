@@ -223,7 +223,7 @@ export default function MapView({
         zoomControl={true}
       >
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright" title="OpenStreetMap copyright" aria-label="OpenStreetMap copyright">OpenStreetMap</a> contributors'
           url={OSM_TILE_URL}
         />
 
@@ -296,6 +296,8 @@ export default function MapView({
             key={haven.id}
             position={[haven.lat, haven.lng]}
             icon={safeHavenIcon}
+            title={`Safe Haven: ${haven.name} (${haven.type})`}
+            alt={`Safe Haven: ${haven.name}`}
           >
             <Popup>
               <div className="min-w-[180px] space-y-1 text-xs">
@@ -306,7 +308,7 @@ export default function MapView({
                 <p className="text-sm font-semibold text-slate-100">
                   {haven.name}
                 </p>
-                <p className="text-slate-400">Open: {haven.hours || '24/7'}</p>
+                <p className="text-slate-300">Open: {haven.hours || '24/7'}</p>
               </div>
             </Popup>
           </Marker>
@@ -318,6 +320,8 @@ export default function MapView({
             key={spot.id}
             position={[spot.lat, spot.lng]}
             icon={unsafeSpotIcon}
+            title={`Reported Hazard: ${spot.type}`}
+            alt={`Reported Hazard: ${spot.type}`}
           >
             <Popup>
               <div className="min-w-[190px] space-y-1 text-xs">
@@ -329,11 +333,11 @@ export default function MapView({
                   {spot.type}
                 </p>
                 {(spot.description || spot.note) && (
-                  <p className="text-slate-300">
+                  <p className="text-slate-200">
                     {spot.description || spot.note}
                   </p>
                 )}
-                <p className="text-slate-400">
+                <p className="text-slate-300">
                   Reported {formatIncidentTimestamp(spot.timestamp, spot.reportedAt)}
                 </p>
               </div>
@@ -346,6 +350,8 @@ export default function MapView({
           <Marker
             position={[startPoint.lat, startPoint.lng]}
             icon={sameEndpointIcon}
+            title={`Start and Destination: ${startPoint.name}`}
+            alt={`Start and Destination: ${startPoint.name}`}
           >
             <Popup>
               <div className="space-y-0.5 text-xs">
@@ -355,7 +361,7 @@ export default function MapView({
                 <p className="text-sm font-semibold text-slate-100">
                   {startPoint.name}
                 </p>
-                <p className="text-slate-400">
+                <p className="text-slate-300">
                   Start and destination are the same (0 m).
                 </p>
               </div>
@@ -367,6 +373,8 @@ export default function MapView({
               <Marker
                 position={[startPoint.lat, startPoint.lng]}
                 icon={startIcon}
+                title={`Start Location: ${startPoint.name}`}
+                alt={`Start Location: ${startPoint.name}`}
               >
                 <Popup>
                   <div className="space-y-0.5 text-xs">
@@ -377,7 +385,7 @@ export default function MapView({
                       {startPoint.name}
                     </p>
                     {startPoint.category && (
-                      <p className="text-slate-400">{startPoint.category}</p>
+                      <p className="text-slate-300">{startPoint.category}</p>
                     )}
                   </div>
                 </Popup>
@@ -388,6 +396,8 @@ export default function MapView({
               <Marker
                 position={[destinationPoint.lat, destinationPoint.lng]}
                 icon={destinationIcon}
+                title={`Destination: ${destinationPoint.name}`}
+                alt={`Destination: ${destinationPoint.name}`}
               >
                 <Popup>
                   <div className="space-y-0.5 text-xs">
@@ -398,7 +408,7 @@ export default function MapView({
                       {destinationPoint.name}
                     </p>
                     {destinationPoint.category && (
-                      <p className="text-slate-400">{destinationPoint.category}</p>
+                      <p className="text-slate-300">{destinationPoint.category}</p>
                     )}
                   </div>
                 </Popup>
@@ -420,7 +430,9 @@ export default function MapView({
               <button
                 type="button"
                 onClick={onCancelReportMode}
-                className="ml-1 inline-flex items-center gap-1 rounded-full bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-slate-200 transition hover:bg-slate-700"
+                aria-label="Cancel map pinning mode"
+                title="Cancel map pinning mode"
+                className="ml-1 inline-flex items-center gap-1 rounded-full bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-slate-100 transition hover:bg-slate-700"
               >
                 <X className="h-3 w-3" />
                 Cancel
@@ -433,7 +445,7 @@ export default function MapView({
       {/* Map Legend Overlay */}
       <div className="pointer-events-none absolute bottom-5 right-4 z-[1000]">
         <div className="pointer-events-auto rounded-xl border border-slate-800/90 bg-slate-900/90 px-3.5 py-2.5 text-xs text-slate-200 shadow-xl backdrop-blur-md">
-          <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+          <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-slate-300">
             Map Legend
           </p>
           <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
