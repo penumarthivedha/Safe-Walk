@@ -1,5 +1,7 @@
 const INCIDENT_PENALTIES = {
     "Broken Streetlight": 300,
+    "Deserted Alley": 350,
+    "Harassment/Unsafe Crowd": 450,
     "Suspicious Activity": 400
 };
 function getDistanceFromIncidentToEdge(incident, edge, graph) {
@@ -98,12 +100,16 @@ const reportedIncidentPenalty = nearbyIncidents.reduce(
 );
 
     // 5. Calculate final cost
+    const alpha = weights?.alpha ?? 0;
+    const beta = weights?.beta ?? 0;
+    const gamma = weights?.gamma ?? 25;
+
     const cost =
         distance +
-        weights.alpha * darknessPenalty +
-        weights.beta * incidentPenalty +
+        alpha * darknessPenalty +
+        beta * incidentPenalty +
         reportedIncidentPenalty -
-        weights.gamma * safeAmenityBonus;
+        gamma * safeAmenityBonus;
 
     // Ensure positive edge cost
     return Math.max(distance * 0.5, cost);

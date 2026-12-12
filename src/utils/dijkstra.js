@@ -400,14 +400,14 @@ if (
     safestRoute.nodeIds.join("->") ===
     fastestRoute.nodeIds.join("->")
 ) {
-    status = "No safer alternative within detour limit";
+    status = "No higher-safety alternative within detour limit";
 }
 
     // 4. Fallback if no feasible alternative exists
     if (!safestRoute) {
         safestRoute = {
             ...fastestRoute,
-            status: "No safer alternative within detour limit"
+            status: "No higher-safety alternative within detour limit"
         };
 
         status = "Shortest route used as fallback";

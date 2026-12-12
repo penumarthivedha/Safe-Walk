@@ -4,6 +4,7 @@ import {
   EyeOff,
   LightbulbOff,
   MapPin,
+  Radar,
   ShieldAlert,
   X,
 } from 'lucide-react'
@@ -24,8 +25,14 @@ const INCIDENT_TYPES = [
   {
     id: 'Harassment/Unsafe Crowd',
     label: 'Harassment/Unsafe Crowd',
-    description: 'Suspicious gathering, verbal harassment, or unsafe activity.',
+    description: 'Verbal harassment, aggressive group, or unsafe gathering.',
     icon: ShieldAlert,
+  },
+  {
+    id: 'Suspicious Activity',
+    label: 'Suspicious Activity',
+    description: 'Unusual or concerning activity reported in the area.',
+    icon: Radar,
   },
 ]
 

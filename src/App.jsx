@@ -4,7 +4,7 @@ import ReportModal from './components/ReportModal'
 import SidebarPanel from './components/SidebarPanel'
 import mapGraph from './data/mapGraph.json'
 import { computeSafeWalkRoutes } from './utils/dijkstra'
-import { addIncident, getIncidents } from './utils/incidentStorage'
+import { addIncident, getIncidents, seedInitialIncidents } from './utils/incidentStorage'
 
 const NITR_CENTER = [22.2506, 84.9016]
 
@@ -78,15 +78,15 @@ function deriveSafeHavens(graph) {
 const LOCATIONS = buildLocations(mapGraph)
 const SAFE_HAVENS = deriveSafeHavens(mapGraph)
 
-// Preselect MV Hall Junction (N15) -> Sector-2 Market (N24):
-// demonstrates a dark shortcut (0 lit segments) vs. well-lit main campus avenue
+// Preselect MV Hall Junction (N15) -> Apollo Pharmacy Junction (N23):
+// demonstrates a dark shortcut vs. lit main road & reroutes around Academic Ave hazards
 const DEFAULT_START_ID = 'N15'
-const DEFAULT_DESTINATION_ID = 'N24'
+const DEFAULT_DESTINATION_ID = 'N23'
 
 // safetyScore.js adds weights.alpha * (0|1) and weights.beta * (0..1) directly
-// to edge distance (in meters), and requires numeric weights.gamma.
+// to edge distance (in meters), and subtracts weights.gamma * safeAmenityBonus.
 const WEIGHT_SCALE_METERS = 80
-const SAFE_AMENITY_GAMMA = 15
+const SAFE_AMENITY_GAMMA = 25
 
 export default function App() {
   const [startId, setStartId] = useState(DEFAULT_START_ID)
@@ -158,6 +158,13 @@ export default function App() {
     setIsReportMode(false)
   }, [])
 
+  const handleResetDemoReports = useCallback(() => {
+    const restored = seedInitialIncidents({ force: true })
+    setIncidents(restored)
+    setPendingCoords(null)
+    setIsReportMode(false)
+  }, [])
+
   return (
     <div className="flex h-screen w-screen flex-col overflow-hidden bg-slate-950 text-slate-100 md:flex-row">
       <SidebarPanel
@@ -177,6 +184,7 @@ export default function App() {
         status={routeResult.status}
         isReportMode={isReportMode}
         onToggleReportMode={() => setIsReportMode((prev) => !prev)}
+        onResetDemoReports={handleResetDemoReports}
         unsafeCount={incidents.length}
         safeHavenCount={SAFE_HAVENS.length}
       />

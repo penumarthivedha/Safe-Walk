@@ -6,6 +6,7 @@ import {
   Info,
   MapPin,
   Moon,
+  RotateCcw,
   ShieldAlert,
   ShieldCheck,
   SlidersHorizontal,
@@ -24,12 +25,9 @@ function buildSafestSummary(fastestRoute, safestRoute, comparison) {
     (safestRoute.estimatedMinutes ?? 0) - (fastestRoute.estimatedMinutes ?? 0)
   const extraMinsRounded = Math.round(extraMinsRaw)
   const extraDist = Math.max(0, Math.round(comparison?.distanceDifference ?? 0))
-  const safetyGain = Math.max(
-    0,
-    Math.round(
-      comparison?.safetyDifference ??
-        (safestRoute.safetyPercentage ?? 0) - (fastestRoute.safetyPercentage ?? 0),
-    ),
+  const safetyGain = Math.round(
+    comparison?.safetyDifference ??
+      (safestRoute.safetyPercentage ?? 0) - (fastestRoute.safetyPercentage ?? 0),
   )
 
   const timePart =
@@ -39,13 +37,20 @@ function buildSafestSummary(fastestRoute, safestRoute, comparison) {
         ? '+<1 min walk'
         : `+${extraMinsRounded} ${extraMinsRounded === 1 ? 'min' : 'mins'} walk`
 
+  const scorePart =
+    safetyGain > 0
+      ? 'higher safety score'
+      : safetyGain < 0
+        ? 'lower safety score'
+        : 'same safety score'
+
   const litCount = safestRoute.litSegmentsCount ?? 0
   const amenityCount = safestRoute.safeAmenitiesCount ?? 0
   const distPart = extraDist > 0 ? ` (+${extraDist} m)` : ''
 
-  return `${timePart}${distPart}, +${safetyGain}% safety score — passes ${litCount} lit ${
+  return `${timePart}${distPart}, ${scorePart}, passes ${litCount} lit ${
     litCount === 1 ? 'road' : 'roads'
-  } & ${amenityCount} open ${
+  } and ${amenityCount} open ${
     amenityCount === 1 ? 'shop/pharmacy' : 'shops/pharmacies'
   }.`
 }
@@ -67,6 +72,7 @@ export default function SidebarPanel({
   status = '',
   isReportMode = false,
   onToggleReportMode,
+  onResetDemoReports,
   unsafeCount = 0,
   safeHavenCount = 0,
 }) {
@@ -83,7 +89,7 @@ export default function SidebarPanel({
     hasRoutes &&
     !isSameLocation &&
     (status === 'Shortest route used as fallback' ||
-      status === 'No safer alternative within detour limit' ||
+      status === 'No higher-safety alternative within detour limit' ||
       isSamePath)
 
   return (
@@ -256,7 +262,7 @@ export default function SidebarPanel({
                   className="flex items-center gap-1.5 font-medium text-slate-200"
                 >
                   <ShieldAlert className="h-3.5 w-3.5 text-amber-400" />
-                  Incident Report Penalty (β)
+                  Incident / Hazard Penalty Weight (β)
                 </label>
                 <span className="rounded-md bg-amber-500/15 px-2 py-0.5 font-mono text-xs font-semibold text-amber-300 ring-1 ring-amber-500/30">
                   β = {beta.toFixed(1)}
@@ -313,7 +319,7 @@ export default function SidebarPanel({
                       </span>
                     </div>
                     <span className="rounded-full bg-red-500/10 px-2 py-0.5 text-[11px] font-medium text-red-300 ring-1 ring-red-500/30">
-                      {Math.round(fastestRoute.safetyPercentage ?? 0)}% Safe
+                      Safety score: {Math.round(fastestRoute.safetyPercentage ?? 0)}/100
                     </span>
                   </div>
 
@@ -339,7 +345,7 @@ export default function SidebarPanel({
                       </span>
                     </div>
                     <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300 ring-1 ring-emerald-500/40">
-                      {Math.round(safestRoute.safetyPercentage ?? 0)}% Safe
+                      Safety score: {Math.round(safestRoute.safetyPercentage ?? 0)}/100
                     </span>
                   </div>
 
@@ -362,7 +368,7 @@ export default function SidebarPanel({
                       <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
                       <div>
                         <p className="font-semibold text-emerald-300">
-                          Start and destination are the same.
+                          Start and destination are the same location.
                         </p>
                         <p className="mt-0.5 text-emerald-100/90">
                           You are already at your destination (0 m walk). Choose a different destination to compare walking routes.
@@ -374,10 +380,12 @@ export default function SidebarPanel({
                       <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-400" />
                       <div>
                         <p className="font-semibold text-sky-300">
-                          {status || 'No safer alternative within detour limit'}
+                          {status === 'Shortest route used as fallback'
+                            ? 'Shortest route used as fallback'
+                            : 'No higher-safety alternative within 30% detour limit'}
                         </p>
                         <p className="mt-0.5 text-sky-100/90">
-                          Both routes follow the same path because no safer detour exists within the 30% maximum distance limit for the current α and β weights.
+                          The fastest route is shown because no alternative with a higher safety score exists within 30% extra walking time.
                         </p>
                       </div>
                     </div>
@@ -391,11 +399,15 @@ export default function SidebarPanel({
               </>
             )}
           </div>
+
+          <p className="text-center text-[11px] text-slate-400">
+            A guide, not a guarantee.
+          </p>
         </section>
       </div>
 
-      {/* Footer Action: Report Unsafe Spot Toggle */}
-      <footer className="border-t border-slate-800/90 bg-slate-900/95 p-4">
+      {/* Footer Action: Report Unsafe Spot Toggle & Reset Demo Reports */}
+      <footer className="space-y-2 border-t border-slate-800/90 bg-slate-900/95 p-4">
         <button
           type="button"
           onClick={onToggleReportMode}
@@ -418,6 +430,17 @@ export default function SidebarPanel({
             </>
           )}
         </button>
+
+        {onResetDemoReports && (
+          <button
+            type="button"
+            onClick={onResetDemoReports}
+            className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/60 px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-slate-600 hover:bg-slate-800 hover:text-white active:scale-[0.99]"
+          >
+            <RotateCcw className="h-3.5 w-3.5 text-slate-400" />
+            <span>Reset Demo Reports</span>
+          </button>
+        )}
       </footer>
     </aside>
   )
