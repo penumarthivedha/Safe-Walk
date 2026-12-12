@@ -1,0 +1,1076 @@
+{
+  "landmarks": [
+    {
+      "nodeId": "N1",
+      "name": "NIT Main Gate",
+      "lat": 22.2506,
+      "lng": 84.9016
+    },
+    {
+      "nodeId": "N2",
+      "name": "SAC Circle",
+      "lat": 22.2528,
+      "lng": 84.9016
+    },
+    {
+      "nodeId": "N3",
+      "name": "Academic Complex",
+      "lat": 22.2546,
+      "lng": 84.9012
+    },
+    {
+      "nodeId": "N4",
+      "name": "Biju Patnaik Central Library",
+      "lat": 22.2558,
+      "lng": 84.9024
+    },
+    {
+      "nodeId": "N5",
+      "name": "Lecture Hall Complex (LA)",
+      "lat": 22.2548,
+      "lng": 84.8992
+    },
+    {
+      "nodeId": "N6",
+      "name": "NIT Health Centre",
+      "lat": 22.2526,
+      "lng": 84.899
+    },
+    {
+      "nodeId": "N7",
+      "name": "Dilip Tirkey Stadium Gate",
+      "lat": 22.2522,
+      "lng": 84.9042
+    },
+    {
+      "nodeId": "N8",
+      "name": "Golden Jubilee Building",
+      "lat": 22.254,
+      "lng": 84.9038
+    },
+    {
+      "nodeId": "N9",
+      "name": "Mechanical & Mining Block",
+      "lat": 22.2566,
+      "lng": 84.9006
+    },
+    {
+      "nodeId": "N10",
+      "name": "TIIR Innovation Centre",
+      "lat": 22.2572,
+      "lng": 84.9028
+    },
+    {
+      "nodeId": "N11",
+      "name": "KMS Hall of Residence",
+      "lat": 22.256,
+      "lng": 84.9052
+    },
+    {
+      "nodeId": "N12",
+      "name": "CVR Hall of Residence",
+      "lat": 22.2542,
+      "lng": 84.9062
+    },
+    {
+      "nodeId": "N13",
+      "name": "VS Hall",
+      "lat": 22.258,
+      "lng": 84.9056
+    },
+    {
+      "nodeId": "N14",
+      "name": "HB Hall of Residence",
+      "lat": 22.2586,
+      "lng": 84.9032
+    },
+    {
+      "nodeId": "N15",
+      "name": "MV Hall Junction",
+      "lat": 22.2576,
+      "lng": 84.8986
+    },
+    {
+      "nodeId": "N16",
+      "name": "SD Hall of Residence",
+      "lat": 22.2594,
+      "lng": 84.901
+    },
+    {
+      "nodeId": "N17",
+      "name": "NIT Back Gate",
+      "lat": 22.2596,
+      "lng": 84.9046
+    },
+    {
+      "nodeId": "N18",
+      "name": "Back Gate Shortcut Alley",
+      "lat": 22.257,
+      "lng": 84.9074
+    },
+    {
+      "nodeId": "N19",
+      "name": "Jagda Nala Footbridge",
+      "lat": 22.2548,
+      "lng": 84.9082
+    },
+    {
+      "nodeId": "N20",
+      "name": "Faculty Quarters East Gate",
+      "lat": 22.2512,
+      "lng": 84.9054
+    },
+    {
+      "nodeId": "N21",
+      "name": "Bhabha Road East Turn",
+      "lat": 22.252,
+      "lng": 84.9084
+    },
+    {
+      "nodeId": "N22",
+      "name": "NIT Main Gate Ring Road",
+      "lat": 22.2494,
+      "lng": 84.9016
+    },
+    {
+      "nodeId": "N23",
+      "name": "Apollo Pharmacy Junction",
+      "lat": 22.2484,
+      "lng": 84.8996
+    },
+    {
+      "nodeId": "N24",
+      "name": "Sector-2 Market",
+      "lat": 22.2468,
+      "lng": 84.898
+    },
+    {
+      "nodeId": "N25",
+      "name": "Sector-2 Bus Stop",
+      "lat": 22.2454,
+      "lng": 84.9006
+    },
+    {
+      "nodeId": "N26",
+      "name": "Sector-2 Community Park",
+      "lat": 22.247,
+      "lng": 84.9026
+    },
+    {
+      "nodeId": "N27",
+      "name": "Sector-2 Post Office Square",
+      "lat": 22.2448,
+      "lng": 84.8946
+    },
+    {
+      "nodeId": "N28",
+      "name": "Ispat Hospital Link Chowk",
+      "lat": 22.2428,
+      "lng": 84.8988
+    },
+    {
+      "nodeId": "N29",
+      "name": "Railway Underpass",
+      "lat": 22.246,
+      "lng": 84.9056
+    },
+    {
+      "nodeId": "N30",
+      "name": "Railway Colony Service Lane",
+      "lat": 22.2484,
+      "lng": 84.907
+    },
+    {
+      "nodeId": "N31",
+      "name": "Sector-2 Back Lane",
+      "lat": 22.2496,
+      "lng": 84.8966
+    },
+    {
+      "nodeId": "N32",
+      "name": "Jhirpani Link Chowk",
+      "lat": 22.2524,
+      "lng": 84.8944
+    },
+    {
+      "nodeId": "N33",
+      "name": "Ambedkar Chowk",
+      "lat": 22.2436,
+      "lng": 84.9036
+    },
+    {
+      "nodeId": "N34",
+      "name": "Koel Nagar Overbridge Approach",
+      "lat": 22.2498,
+      "lng": 84.9106
+    }
+  ],
+  "nodes": {
+    "N1": {
+      "id": "N1",
+      "name": "NIT Main Gate",
+      "lat": 22.2506,
+      "lng": 84.9016
+    },
+    "N2": {
+      "id": "N2",
+      "name": "SAC Circle",
+      "lat": 22.2528,
+      "lng": 84.9016
+    },
+    "N3": {
+      "id": "N3",
+      "name": "Academic Complex",
+      "lat": 22.2546,
+      "lng": 84.9012
+    },
+    "N4": {
+      "id": "N4",
+      "name": "Biju Patnaik Central Library",
+      "lat": 22.2558,
+      "lng": 84.9024
+    },
+    "N5": {
+      "id": "N5",
+      "name": "Lecture Hall Complex (LA)",
+      "lat": 22.2548,
+      "lng": 84.8992
+    },
+    "N6": {
+      "id": "N6",
+      "name": "NIT Health Centre",
+      "lat": 22.2526,
+      "lng": 84.899
+    },
+    "N7": {
+      "id": "N7",
+      "name": "Dilip Tirkey Stadium Gate",
+      "lat": 22.2522,
+      "lng": 84.9042
+    },
+    "N8": {
+      "id": "N8",
+      "name": "Golden Jubilee Building",
+      "lat": 22.254,
+      "lng": 84.9038
+    },
+    "N9": {
+      "id": "N9",
+      "name": "Mechanical & Mining Block",
+      "lat": 22.2566,
+      "lng": 84.9006
+    },
+    "N10": {
+      "id": "N10",
+      "name": "TIIR Innovation Centre",
+      "lat": 22.2572,
+      "lng": 84.9028
+    },
+    "N11": {
+      "id": "N11",
+      "name": "KMS Hall of Residence",
+      "lat": 22.256,
+      "lng": 84.9052
+    },
+    "N12": {
+      "id": "N12",
+      "name": "CVR Hall of Residence",
+      "lat": 22.2542,
+      "lng": 84.9062
+    },
+    "N13": {
+      "id": "N13",
+      "name": "VS Hall",
+      "lat": 22.258,
+      "lng": 84.9056
+    },
+    "N14": {
+      "id": "N14",
+      "name": "HB Hall of Residence",
+      "lat": 22.2586,
+      "lng": 84.9032
+    },
+    "N15": {
+      "id": "N15",
+      "name": "MV Hall Junction",
+      "lat": 22.2576,
+      "lng": 84.8986
+    },
+    "N16": {
+      "id": "N16",
+      "name": "SD Hall of Residence",
+      "lat": 22.2594,
+      "lng": 84.901
+    },
+    "N17": {
+      "id": "N17",
+      "name": "NIT Back Gate",
+      "lat": 22.2596,
+      "lng": 84.9046
+    },
+    "N18": {
+      "id": "N18",
+      "name": "Back Gate Shortcut Alley",
+      "lat": 22.257,
+      "lng": 84.9074
+    },
+    "N19": {
+      "id": "N19",
+      "name": "Jagda Nala Footbridge",
+      "lat": 22.2548,
+      "lng": 84.9082
+    },
+    "N20": {
+      "id": "N20",
+      "name": "Faculty Quarters East Gate",
+      "lat": 22.2512,
+      "lng": 84.9054
+    },
+    "N21": {
+      "id": "N21",
+      "name": "Bhabha Road East Turn",
+      "lat": 22.252,
+      "lng": 84.9084
+    },
+    "N22": {
+      "id": "N22",
+      "name": "NIT Main Gate Ring Road",
+      "lat": 22.2494,
+      "lng": 84.9016
+    },
+    "N23": {
+      "id": "N23",
+      "name": "Apollo Pharmacy Junction",
+      "lat": 22.2484,
+      "lng": 84.8996
+    },
+    "N24": {
+      "id": "N24",
+      "name": "Sector-2 Market",
+      "lat": 22.2468,
+      "lng": 84.898
+    },
+    "N25": {
+      "id": "N25",
+      "name": "Sector-2 Bus Stop",
+      "lat": 22.2454,
+      "lng": 84.9006
+    },
+    "N26": {
+      "id": "N26",
+      "name": "Sector-2 Community Park",
+      "lat": 22.247,
+      "lng": 84.9026
+    },
+    "N27": {
+      "id": "N27",
+      "name": "Sector-2 Post Office Square",
+      "lat": 22.2448,
+      "lng": 84.8946
+    },
+    "N28": {
+      "id": "N28",
+      "name": "Ispat Hospital Link Chowk",
+      "lat": 22.2428,
+      "lng": 84.8988
+    },
+    "N29": {
+      "id": "N29",
+      "name": "Railway Underpass",
+      "lat": 22.246,
+      "lng": 84.9056
+    },
+    "N30": {
+      "id": "N30",
+      "name": "Railway Colony Service Lane",
+      "lat": 22.2484,
+      "lng": 84.907
+    },
+    "N31": {
+      "id": "N31",
+      "name": "Sector-2 Back Lane",
+      "lat": 22.2496,
+      "lng": 84.8966
+    },
+    "N32": {
+      "id": "N32",
+      "name": "Jhirpani Link Chowk",
+      "lat": 22.2524,
+      "lng": 84.8944
+    },
+    "N33": {
+      "id": "N33",
+      "name": "Ambedkar Chowk",
+      "lat": 22.2436,
+      "lng": 84.9036
+    },
+    "N34": {
+      "id": "N34",
+      "name": "Koel Nagar Overbridge Approach",
+      "lat": 22.2498,
+      "lng": 84.9106
+    }
+  },
+  "edges": [
+    {
+      "id": "E1",
+      "from": "N1",
+      "to": "N2",
+      "streetName": "NIT Main Avenue",
+      "distance": 245,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": false,
+      "baseCrimeScore": 1
+    },
+    {
+      "id": "E2",
+      "from": "N2",
+      "to": "N3",
+      "streetName": "Academic Avenue",
+      "distance": 204,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": false,
+      "baseCrimeScore": 1
+    },
+    {
+      "id": "E3",
+      "from": "N3",
+      "to": "N4",
+      "streetName": "Central Library Plaza",
+      "distance": 182,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": false,
+      "baseCrimeScore": 1
+    },
+    {
+      "id": "E4",
+      "from": "N3",
+      "to": "N5",
+      "streetName": "LA Quad Walk",
+      "distance": 207,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": false,
+      "baseCrimeScore": 1
+    },
+    {
+      "id": "E5",
+      "from": "N2",
+      "to": "N6",
+      "streetName": "Dispensary Road",
+      "distance": 268,
+      "isLit": true,
+      "hasOpenShop": false,
+      "hasPharmacy": true,
+      "baseCrimeScore": 1
+    },
+    {
+      "id": "E6",
+      "from": "N5",
+      "to": "N6",
+      "streetName": "West Campus Walk",
+      "distance": 245,
+      "isLit": true,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 2
+    },
+    {
+      "id": "E7",
+      "from": "N2",
+      "to": "N7",
+      "streetName": "Stadium Boulevard",
+      "distance": 276,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": false,
+      "baseCrimeScore": 1
+    },
+    {
+      "id": "E8",
+      "from": "N7",
+      "to": "N8",
+      "streetName": "Jubilee Road",
+      "distance": 204,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": false,
+      "baseCrimeScore": 1
+    },
+    {
+      "id": "E9",
+      "from": "N3",
+      "to": "N8",
+      "streetName": "Research Wing Path",
+      "distance": 276,
+      "isLit": true,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 2
+    },
+    {
+      "id": "E10",
+      "from": "N4",
+      "to": "N8",
+      "streetName": "Library East Walk",
+      "distance": 247,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": false,
+      "baseCrimeScore": 1
+    },
+    {
+      "id": "E11",
+      "from": "N5",
+      "to": "N9",
+      "streetName": "Engineering North Road",
+      "distance": 247,
+      "isLit": true,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 2
+    },
+    {
+      "id": "E12",
+      "from": "N4",
+      "to": "N10",
+      "streetName": "TIIR Boulevard",
+      "distance": 161,
+      "isLit": true,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 1
+    },
+    {
+      "id": "E13",
+      "from": "N9",
+      "to": "N10",
+      "streetName": "Workshop Link Road",
+      "distance": 236,
+      "isLit": true,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 2
+    },
+    {
+      "id": "E14",
+      "from": "N8",
+      "to": "N12",
+      "streetName": "Hostel Access Avenue",
+      "distance": 248,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": false,
+      "baseCrimeScore": 1
+    },
+    {
+      "id": "E15",
+      "from": "N10",
+      "to": "N11",
+      "streetName": "KMS Hostel Road",
+      "distance": 281,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": false,
+      "baseCrimeScore": 1
+    },
+    {
+      "id": "E16",
+      "from": "N11",
+      "to": "N12",
+      "streetName": "East Hostel Promenade",
+      "distance": 225,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": false,
+      "baseCrimeScore": 1
+    },
+    {
+      "id": "E17",
+      "from": "N11",
+      "to": "N13",
+      "streetName": "VS Hall Main Road",
+      "distance": 226,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": false,
+      "baseCrimeScore": 2
+    },
+    {
+      "id": "E18",
+      "from": "N10",
+      "to": "N14",
+      "streetName": "North Hostel Avenue",
+      "distance": 161,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": false,
+      "baseCrimeScore": 1
+    },
+    {
+      "id": "E19",
+      "from": "N14",
+      "to": "N13",
+      "streetName": "Hall Link Road",
+      "distance": 256,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": false,
+      "baseCrimeScore": 2
+    },
+    {
+      "id": "E20",
+      "from": "N9",
+      "to": "N15",
+      "streetName": "North-West Campus Road",
+      "distance": 234,
+      "isLit": true,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 3
+    },
+    {
+      "id": "E21",
+      "from": "N15",
+      "to": "N16",
+      "streetName": "SD Hall Drive",
+      "distance": 318,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": false,
+      "baseCrimeScore": 2
+    },
+    {
+      "id": "E22",
+      "from": "N16",
+      "to": "N14",
+      "streetName": "Upper Hostel Road",
+      "distance": 243,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": false,
+      "baseCrimeScore": 2
+    },
+    {
+      "id": "E23",
+      "from": "N14",
+      "to": "N17",
+      "streetName": "Back Gate Approach Road",
+      "distance": 182,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": false,
+      "baseCrimeScore": 2
+    },
+    {
+      "id": "E24",
+      "from": "N13",
+      "to": "N17",
+      "streetName": "Jagda Gate Lane",
+      "distance": 206,
+      "isLit": false,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 6
+    },
+    {
+      "id": "E25",
+      "from": "N1",
+      "to": "N20",
+      "streetName": "Faculty Quarters Road",
+      "distance": 397,
+      "isLit": true,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 2
+    },
+    {
+      "id": "E26",
+      "from": "N7",
+      "to": "N20",
+      "streetName": "Stadium South Lane",
+      "distance": 166,
+      "isLit": true,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 2
+    },
+    {
+      "id": "E27",
+      "from": "N20",
+      "to": "N21",
+      "streetName": "Bhabha East Road",
+      "distance": 321,
+      "isLit": true,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 3
+    },
+    {
+      "id": "E28",
+      "from": "N12",
+      "to": "N20",
+      "streetName": "CVR Perimeter Cut",
+      "distance": 344,
+      "isLit": false,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 5
+    },
+    {
+      "id": "E29",
+      "from": "N12",
+      "to": "N19",
+      "streetName": "Nala Footpath",
+      "distance": 216,
+      "isLit": false,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 8
+    },
+    {
+      "id": "E30",
+      "from": "N19",
+      "to": "N21",
+      "streetName": "Jagda Nala Culvert",
+      "distance": 312,
+      "isLit": false,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 8
+    },
+    {
+      "id": "E31",
+      "from": "N11",
+      "to": "N18",
+      "streetName": "KMS Rear Footpath",
+      "distance": 252,
+      "isLit": false,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 8
+    },
+    {
+      "id": "E32",
+      "from": "N18",
+      "to": "N19",
+      "streetName": "Back Gate Shortcut Alley",
+      "distance": 258,
+      "isLit": false,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 9
+    },
+    {
+      "id": "E33",
+      "from": "N13",
+      "to": "N18",
+      "streetName": "VS Rear Alley",
+      "distance": 216,
+      "isLit": false,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 8
+    },
+    {
+      "id": "E34",
+      "from": "N17",
+      "to": "N18",
+      "streetName": "Unlit Boundary Track",
+      "distance": 408,
+      "isLit": false,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 8
+    },
+    {
+      "id": "E35",
+      "from": "N1",
+      "to": "N22",
+      "streetName": "Main Gate Plaza",
+      "distance": 133,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": false,
+      "baseCrimeScore": 1
+    },
+    {
+      "id": "E36",
+      "from": "N22",
+      "to": "N23",
+      "streetName": "Ring Road West",
+      "distance": 234,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": true,
+      "baseCrimeScore": 1
+    },
+    {
+      "id": "E37",
+      "from": "N23",
+      "to": "N24",
+      "streetName": "Sector-2 Market Road",
+      "distance": 242,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": true,
+      "baseCrimeScore": 1
+    },
+    {
+      "id": "E38",
+      "from": "N24",
+      "to": "N25",
+      "streetName": "Market Central Avenue",
+      "distance": 310,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": true,
+      "baseCrimeScore": 1
+    },
+    {
+      "id": "E39",
+      "from": "N22",
+      "to": "N26",
+      "streetName": "Sector-2 Park Avenue",
+      "distance": 286,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": false,
+      "baseCrimeScore": 2
+    },
+    {
+      "id": "E40",
+      "from": "N25",
+      "to": "N26",
+      "streetName": "Sector-2 Transit Road",
+      "distance": 272,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": false,
+      "baseCrimeScore": 1
+    },
+    {
+      "id": "E41",
+      "from": "N23",
+      "to": "N26",
+      "streetName": "Pharmacy Cross Street",
+      "distance": 346,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": true,
+      "baseCrimeScore": 1
+    },
+    {
+      "id": "E42",
+      "from": "N24",
+      "to": "N27",
+      "streetName": "Post Office Road",
+      "distance": 415,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": false,
+      "baseCrimeScore": 2
+    },
+    {
+      "id": "E43",
+      "from": "N27",
+      "to": "N28",
+      "streetName": "Ispat Hospital Avenue",
+      "distance": 486,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": true,
+      "baseCrimeScore": 1
+    },
+    {
+      "id": "E44",
+      "from": "N25",
+      "to": "N28",
+      "streetName": "Sector-2 South Boulevard",
+      "distance": 343,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": false,
+      "baseCrimeScore": 2
+    },
+    {
+      "id": "E45",
+      "from": "N25",
+      "to": "N33",
+      "streetName": "Ambedkar Avenue",
+      "distance": 368,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": false,
+      "baseCrimeScore": 2
+    },
+    {
+      "id": "E46",
+      "from": "N28",
+      "to": "N33",
+      "streetName": "South Ring Road",
+      "distance": 502,
+      "isLit": true,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 3
+    },
+    {
+      "id": "E47",
+      "from": "N6",
+      "to": "N32",
+      "streetName": "West Perimeter Road",
+      "distance": 474,
+      "isLit": false,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 6
+    },
+    {
+      "id": "E48",
+      "from": "N15",
+      "to": "N32",
+      "streetName": "Jhirpani Campus Trail",
+      "distance": 722,
+      "isLit": false,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 7
+    },
+    {
+      "id": "E49",
+      "from": "N32",
+      "to": "N31",
+      "streetName": "Jhirpani Back Cut",
+      "distance": 385,
+      "isLit": false,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 8
+    },
+    {
+      "id": "E50",
+      "from": "N31",
+      "to": "N24",
+      "streetName": "Sector-2 Back Lane",
+      "distance": 343,
+      "isLit": false,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 8
+    },
+    {
+      "id": "E51",
+      "from": "N6",
+      "to": "N31",
+      "streetName": "Health Centre Rear Alley",
+      "distance": 415,
+      "isLit": false,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 8
+    },
+    {
+      "id": "E52",
+      "from": "N31",
+      "to": "N23",
+      "streetName": "Clinic Side Alley",
+      "distance": 336,
+      "isLit": false,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 7
+    },
+    {
+      "id": "E53",
+      "from": "N31",
+      "to": "N27",
+      "streetName": "West Colony Footpath",
+      "distance": 572,
+      "isLit": false,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 8
+    },
+    {
+      "id": "E54",
+      "from": "N26",
+      "to": "N29",
+      "streetName": "Underpass West Approach",
+      "distance": 328,
+      "isLit": false,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 8
+    },
+    {
+      "id": "E55",
+      "from": "N33",
+      "to": "N29",
+      "streetName": "Railway Underpass",
+      "distance": 337,
+      "isLit": false,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 9
+    },
+    {
+      "id": "E56",
+      "from": "N29",
+      "to": "N30",
+      "streetName": "Railway Colony Service Lane",
+      "distance": 303,
+      "isLit": false,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 8
+    },
+    {
+      "id": "E57",
+      "from": "N30",
+      "to": "N20",
+      "streetName": "Quarters Shortcut Path",
+      "distance": 352,
+      "isLit": false,
+      "hasOpenShop": false,
+      "hasPharmacy": false,
+      "baseCrimeScore": 7
+    },
+    {
+      "id": "E58",
+      "from": "N30",
+      "to": "N34",
+      "streetName": "Overbridge Link Road",
+      "distance": 402,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": false,
+      "baseCrimeScore": 3
+    },
+    {
+      "id": "E59",
+      "from": "N21",
+      "to": "N34",
+      "streetName": "Koel Nagar Approach",
+      "distance": 333,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": false,
+      "baseCrimeScore": 2
+    },
+    {
+      "id": "E60",
+      "from": "N22",
+      "to": "N20",
+      "streetName": "Ring Road East",
+      "distance": 439,
+      "isLit": true,
+      "hasOpenShop": true,
+      "hasPharmacy": false,
+      "baseCrimeScore": 2
+    }
+  ]
+}
