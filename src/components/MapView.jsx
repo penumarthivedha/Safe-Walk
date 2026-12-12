@@ -16,22 +16,33 @@ const DEFAULT_ZOOM = 15
 const OSM_TILE_URL = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
 
 function createEndpointIcon(variant) {
+  const isSame = variant === 'same'
   const isStart = variant === 'start'
-  const bg = isStart ? '#0ea5e9' : '#22c55e'
-  const ring = isStart ? 'rgba(14, 165, 233, 0.35)' : 'rgba(34, 197, 94, 0.35)'
-  const label = isStart ? 'A' : 'B'
+  const bg = isSame
+    ? 'linear-gradient(135deg, #0ea5e9 50%, #22c55e 50%)'
+    : isStart
+      ? '#0ea5e9'
+      : '#22c55e'
+  const ring = isSame
+    ? 'rgba(56, 189, 248, 0.35)'
+    : isStart
+      ? 'rgba(14, 165, 233, 0.35)'
+      : 'rgba(34, 197, 94, 0.35)'
+  const label = isSame ? 'A/B' : isStart ? 'A' : 'B'
+  const badgeWidth = isSame ? 36 : 30
+  const fontSize = isSame ? 11 : 13
 
   return L.divIcon({
     className: 'safewalk-div-icon',
-    iconSize: [34, 42],
-    iconAnchor: [17, 40],
+    iconSize: [badgeWidth + 6, 42],
+    iconAnchor: [(badgeWidth + 6) / 2, 40],
     popupAnchor: [0, -36],
     html: `
       <div style="position:relative;display:flex;flex-direction:column;align-items:center;">
-        <div style="position:absolute;top:-3px;width:36px;height:36px;border-radius:9999px;background:${ring};" class="safewalk-pulse-ring"></div>
+        <div style="position:absolute;top:-3px;width:${badgeWidth + 6}px;height:36px;border-radius:9999px;background:${ring};" class="safewalk-pulse-ring"></div>
         <div style="
           position:relative;
-          width:30px;
+          width:${badgeWidth}px;
           height:30px;
           border-radius:9999px;
           background:${bg};
@@ -41,7 +52,7 @@ function createEndpointIcon(variant) {
           align-items:center;
           justify-content:center;
           font-weight:700;
-          font-size:13px;
+          font-size:${fontSize}px;
           color:#020617;
         ">${label}</div>
         <div style="
@@ -188,8 +199,16 @@ export default function MapView({
 }) {
   const startIcon = useMemo(() => createEndpointIcon('start'), [])
   const destinationIcon = useMemo(() => createEndpointIcon('destination'), [])
+  const sameEndpointIcon = useMemo(() => createEndpointIcon('same'), [])
   const safeHavenIcon = useMemo(() => createSafeHavenIcon(), [])
   const unsafeSpotIcon = useMemo(() => createUnsafeSpotIcon(), [])
+  const isSameEndpoint = Boolean(
+    startPoint &&
+      destinationPoint &&
+      ((startPoint.id && startPoint.id === destinationPoint.id) ||
+        (startPoint.lat === destinationPoint.lat &&
+          startPoint.lng === destinationPoint.lng)),
+  )
 
   return (
     <div
@@ -322,48 +341,70 @@ export default function MapView({
           </Marker>
         ))}
 
-        {/* Start Point Marker */}
-        {startPoint && (
+        {/* Start & Destination Markers (combined marker when overlapping) */}
+        {isSameEndpoint ? (
           <Marker
             position={[startPoint.lat, startPoint.lng]}
-            icon={startIcon}
-          >
-            <Popup>
-              <div className="space-y-0.5 text-xs">
-                <span className="font-semibold uppercase tracking-wide text-sky-400">
-                  Start Location
-                </span>
-                <p className="text-sm font-semibold text-slate-100">
-                  {startPoint.name}
-                </p>
-                {startPoint.category && (
-                  <p className="text-slate-400">{startPoint.category}</p>
-                )}
-              </div>
-            </Popup>
-          </Marker>
-        )}
-
-        {/* Destination Point Marker */}
-        {destinationPoint && (
-          <Marker
-            position={[destinationPoint.lat, destinationPoint.lng]}
-            icon={destinationIcon}
+            icon={sameEndpointIcon}
           >
             <Popup>
               <div className="space-y-0.5 text-xs">
                 <span className="font-semibold uppercase tracking-wide text-emerald-400">
-                  Destination
+                  Start &amp; Destination
                 </span>
                 <p className="text-sm font-semibold text-slate-100">
-                  {destinationPoint.name}
+                  {startPoint.name}
                 </p>
-                {destinationPoint.category && (
-                  <p className="text-slate-400">{destinationPoint.category}</p>
-                )}
+                <p className="text-slate-400">
+                  Start and destination are the same (0 m).
+                </p>
               </div>
             </Popup>
           </Marker>
+        ) : (
+          <>
+            {startPoint && (
+              <Marker
+                position={[startPoint.lat, startPoint.lng]}
+                icon={startIcon}
+              >
+                <Popup>
+                  <div className="space-y-0.5 text-xs">
+                    <span className="font-semibold uppercase tracking-wide text-sky-400">
+                      Start Location
+                    </span>
+                    <p className="text-sm font-semibold text-slate-100">
+                      {startPoint.name}
+                    </p>
+                    {startPoint.category && (
+                      <p className="text-slate-400">{startPoint.category}</p>
+                    )}
+                  </div>
+                </Popup>
+              </Marker>
+            )}
+
+            {destinationPoint && (
+              <Marker
+                position={[destinationPoint.lat, destinationPoint.lng]}
+                icon={destinationIcon}
+              >
+                <Popup>
+                  <div className="space-y-0.5 text-xs">
+                    <span className="font-semibold uppercase tracking-wide text-emerald-400">
+                      Destination
+                    </span>
+                    <p className="text-sm font-semibold text-slate-100">
+                      {destinationPoint.name}
+                    </p>
+                    {destinationPoint.category && (
+                      <p className="text-slate-400">{destinationPoint.category}</p>
+                    )}
+                  </div>
+                </Popup>
+              </Marker>
+            )}
+          </>
         )}
       </MapContainer>
 

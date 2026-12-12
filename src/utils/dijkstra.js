@@ -321,6 +321,45 @@ export function computeSafeWalkRoutes(
     weights,
     userIncidents = []
 ) {
+    // 0. Handle identical start and destination nodes
+    if (startNodeId === endNodeId) {
+        const node = graph?.nodes?.[startNodeId];
+        if (!node) {
+            return {
+                fastestRoute: null,
+                safestRoute: null,
+                status: "No route available"
+            };
+        }
+
+        const coordinates = [[node.lat, node.lng]];
+        const baseZeroRoute = {
+            nodeIds: [startNodeId],
+            coordinates,
+            totalCost: 0,
+            totalDistanceMeters: 0,
+            estimatedMinutes: 0,
+            litSegmentsCount: 0,
+            safeAmenitiesCount: 0,
+            safetyPercentage: 100
+        };
+
+        return {
+            fastestRoute: { ...baseZeroRoute },
+            safestRoute: {
+                ...baseZeroRoute,
+                routeEdges: []
+            },
+            comparison: {
+                distanceDifference: 0,
+                distanceDifferencePercentage: 0,
+                safetyDifference: 0
+            },
+            maxDistance: 0,
+            status: "Same start and destination"
+        };
+    }
+
     // 1. Find the shortest-distance route
     const fastestRoute = runDijkstra(
         graph,
@@ -413,9 +452,11 @@ if (
             fastestRoute.totalDistanceMeters,
 
         distanceDifferencePercentage:
-            ((safestRoute.totalDistanceMeters -
-              fastestRoute.totalDistanceMeters) /
-              fastestRoute.totalDistanceMeters) * 100,
+            fastestRoute.totalDistanceMeters === 0
+                ? 0
+                : ((safestRoute.totalDistanceMeters -
+                    fastestRoute.totalDistanceMeters) /
+                    fastestRoute.totalDistanceMeters) * 100,
 
         safetyDifference:
             safestRoute.safetyPercentage -

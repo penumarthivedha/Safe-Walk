@@ -71,6 +71,9 @@ export default function SidebarPanel({
   safeHavenCount = 0,
 }) {
   const hasRoutes = Boolean(fastestRoute && safestRoute)
+  const isSameLocation =
+    status === 'Same start and destination' ||
+    (Boolean(startId && destinationId) && startId === destinationId)
   const isSamePath =
     hasRoutes &&
     Array.isArray(fastestRoute.nodeIds) &&
@@ -78,6 +81,7 @@ export default function SidebarPanel({
     fastestRoute.nodeIds.join('->') === safestRoute.nodeIds.join('->')
   const isDetourFallback =
     hasRoutes &&
+    !isSameLocation &&
     (status === 'Shortest route used as fallback' ||
       status === 'No safer alternative within detour limit' ||
       isSamePath)
@@ -163,7 +167,6 @@ export default function SidebarPanel({
                     <option
                       key={loc.id}
                       value={loc.id}
-                      disabled={loc.id === destinationId}
                     >
                       {loc.name}
                     </option>
@@ -195,7 +198,6 @@ export default function SidebarPanel({
                     <option
                       key={loc.id}
                       value={loc.id}
-                      disabled={loc.id === startId}
                     >
                       {loc.name}
                     </option>
@@ -354,8 +356,20 @@ export default function SidebarPanel({
                     </div>
                   </div>
 
-                  {/* 30% Detour Fallback Notice or Plain-English Summary */}
-                  {isDetourFallback ? (
+                  {/* Same Start/End, 30% Detour Fallback Notice, or Plain-English Summary */}
+                  {isSameLocation ? (
+                    <div className="mt-3 flex items-start gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-2.5 text-xs leading-relaxed text-emerald-100">
+                      <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                      <div>
+                        <p className="font-semibold text-emerald-300">
+                          Start and destination are the same.
+                        </p>
+                        <p className="mt-0.5 text-emerald-100/90">
+                          You are already at your destination (0 m walk). Choose a different destination to compare walking routes.
+                        </p>
+                      </div>
+                    </div>
+                  ) : isDetourFallback ? (
                     <div className="mt-3 flex items-start gap-2 rounded-lg border border-sky-500/30 bg-sky-500/10 p-2.5 text-xs leading-relaxed text-sky-100">
                       <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-400" />
                       <div>
