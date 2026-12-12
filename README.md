@@ -69,6 +69,7 @@ Safe-Walk is a **navigation aid and safety guide, not a guarantee of personal sa
 - **Niharika**
 - **Charishma**
 - **Vedha**
+- **Rajesh**
 
 ### Local Setup
 
