@@ -18,30 +18,31 @@ Conventional navigation apps optimize purely for shortest distance or travel tim
 
 ## 3. The Algorithm
 
-Safe-Walk models the street network as a weighted graph and evaluates every road segment `e` with a multi-criteria cost function:
+Safe-Walk models the street network as a weighted graph and evaluates every road segment `e` with a multi-criteria edge cost clamped to at least half the edge distance:
 
 ```text
-Cost(e) = Distance + alpha * Darkness + beta * Incidents - gamma * ActiveShops
+Cost(e) = max(0.5 * distance, distance + alpha * darkness + beta * normalized_crime_score + incident_penalty - gamma * safe_amenity_bonus)
 ```
 
-- **`Distance`**: Segment length in meters.
-- **`Darkness`** (`alpha`): Penalty for poorly lit or unlit stretches.
-- **`Incidents`** (`beta`): Penalty for historical demo incidents and user-submitted hazard reports.
-- **`ActiveShops`** (`gamma`): Safety bonus reflecting open shops, foot traffic, and natural surveillance.
+- **`distance`**: Segment length in meters.
+- **`darkness`** (`alpha`): `1` if unlit, `0` if lit.
+- **`normalized_crime_score`** (`beta`): Normalized crime score for the segment.
+- **`incident_penalty`**: A fixed penalty for user-reported incidents within 100 m (by incident type).
+- **`safe_amenity_bonus`** (`gamma`): Safe amenity bonus (open shop and pharmacy).
 
-Using a **min-heap Dijkstra** implementation running directly in the browser, Safe-Walk computes the fastest route (weighted by `Distance` alone) and the safest route (weighted by `Cost(e)`, floored to keep edge weights non-negative) in milliseconds with zero backend round-trips, then derives each route's **safety score** for clear side-by-side comparison.
+Using **multi-label Dijkstra with a min-heap** running directly in the browser, Safe-Walk computes the fastest route (weighted by `distance` alone) and the safest route (weighted by `Cost(e)` subject to a **30% maximum detour limit** over the fastest path) in milliseconds with zero backend round-trips, then derives each route's **safety score** for clear side-by-side comparison.
 
 ## 4. Tech Stack
 
 - **Frontend:** React, Vite, Tailwind CSS, plain JavaScript
-- **Mapping:** Leaflet with OpenStreetMap-style map data
+- **Mapping:** Leaflet with hand-built demo routing data (34 landmarks, 60 road connections) with manually assigned lighting, shop, pharmacy and crime-score values, displayed over an OpenStreetMap background
 - **Persistence:** Browser `localStorage` for community hazard reports
 - **Deployment:** Vercel
 
 ## 5. How the Data Works
 
-- The street network is a **curated demo dataset covering the NIT Rourkela area**.
-- Streetlight, active-shop, and incident values are **illustrative demo values** designed to demonstrate safety-aware routing—they do **not** represent live feeds or official police/crime data.
+- The NIT Rourkela area map uses **hand-built demo routing data (34 landmarks, 60 road connections) with manually assigned lighting, shop, pharmacy and crime-score values, displayed over an OpenStreetMap background**.
+- These manually assigned values are **illustrative demo data** designed to demonstrate safety-aware routing—they do **not** represent live feeds or official police/crime data.
 - Community hazard reports submitted in the app are stored locally in the user's browser via `localStorage` and factored into subsequent route calculations.
 
 ## 6. Limitations and Next Steps
